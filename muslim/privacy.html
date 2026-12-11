@@ -45,9 +45,11 @@ off. In this policy “we” means Muslim Car Play Widgets. For privacy question
 
 <h2>What we do not collect</h2>
 <p>We do not ask for your name, email address, phone number or date of birth. There is no
-sign-up screen and no password to choose. We do not sell personal data, and we do not track
-you across other companies’ apps and websites: the app never asks for the iOS permission to
-do so, and never reads your device’s advertising identifier (IDFA).</p>
+sign-up screen and no password to choose. We do not sell personal data. The app asks once,
+through Apple’s App Tracking Transparency prompt, whether you allow tracking; only if you
+choose Allow does it read your device’s advertising identifier (IDFA). If you choose Ask App
+Not to Track, the IDFA is never read. You can change your answer at any time in
+<em>iOS Settings → Privacy &amp; Security → Tracking</em>.</p>
 
 <h2>How you are identified</h2>
 <p>On first launch the app generates a random identifier and stores it in your iCloud
@@ -97,9 +99,10 @@ reach this device. Turning notifications off in iOS Settings stops them.</p>
 we can tell whether those ads led to installs and subscriptions. It sends the same action
 events as our analytics (such as “app opened”, “onboarding finished”, “subscription
 started”), with device and app information, the random identifier above and Meta’s own
-anonymous app id. The app does not ask for permission to track, advertising-identifier
-collection is switched off, and automatic event logging is switched off, so Meta never
-receives your IDFA and the events are not used to follow you across other companies’ apps.</p>
+anonymous app id. Automatic event logging is switched off. Only if you allowed tracking in
+the App Tracking Transparency prompt do these events also carry your IDFA, which lets Meta
+match an install or subscription to the ad that led to it; otherwise Meta never receives
+your IDFA.</p>
 
 <h2>Subscriptions</h2>
 <p>Purchases are processed by Apple. We never see your payment details. Subscription status
@@ -170,8 +173,8 @@ reachable at the email address above.</p>
       the app working and secure; product analytics and session replay, to understand which
       parts of the app are used and fix what does not work; and aggregated advertising
       measurement, to know which of our campaigns bring people to the app. None of this is used
-      to track you across other companies’ apps or websites, and no advertising identifier
-      (IDFA) is collected.</li>
+      to track you across other companies’ apps or websites; the advertising identifier (IDFA) is
+      read only if you allow tracking, and that choice is your consent for it.</li>
 </ul>
 <p><strong>Your right to object.</strong> You can object to any processing based on legitimate
 interests at any time, without giving a reason. Turning off <em>Settings → Share usage analytics</em>
