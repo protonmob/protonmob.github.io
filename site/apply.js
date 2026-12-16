@@ -17,8 +17,8 @@ const APPLY_ENDPOINT = "";
   if (!APPLY_ENDPOINT && notice) {
     notice.replaceChildren(document.createTextNode('The online form is not accepting applications yet. Please email your app link, stage and introduction to '));
     const contact = document.createElement('a');
-    contact.href = 'mailto:erdi@protonmob.com';
-    contact.textContent = 'erdi@protonmob.com';
+    contact.href = 'mailto:info@protonmob.com';
+    contact.textContent = 'info@protonmob.com';
     notice.append(contact, document.createTextNode('.'));
     notice.hidden = false;
   }
@@ -58,8 +58,8 @@ const APPLY_ENDPOINT = "";
     status.replaceChildren(document.createTextNode(text));
     if (contact) {
       const link = document.createElement('a');
-      link.href = 'mailto:erdi@protonmob.com';
-      link.textContent = 'erdi@protonmob.com';
+      link.href = 'mailto:info@protonmob.com';
+      link.textContent = 'info@protonmob.com';
       status.append(link, document.createTextNode('.'));
     }
     status.dataset.state = state;
