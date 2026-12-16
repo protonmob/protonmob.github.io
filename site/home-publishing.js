@@ -27,7 +27,7 @@
     const band = document.createElement('section');
     band.id = 'publishing-band';
     band.innerHTML = `<h2>App Publishing</h2>
-      <p>Already have an app? We also work with independent developers as their publishing partner, from the store page to advertising and social content.</p>
+      <p>The best app nobody knows is still an app nobody knows. If you’ve built a good one, we’ll help people find it.</p>
       <a href="${HREF}">See how publishing works</a>`;
     title.before(band);
   }
