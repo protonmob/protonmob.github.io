@@ -1,0 +1,56 @@
+/* protonmob.com home page. Light ground, one typeface, real app screens. */
+:root{--ink:#101114;--soft:#5b5e66;--line:#e3e4e8;--bg:#fff;--blue:#0062e0;--band:#0072ff;--bandink:#fff;--font:"Instrument Sans",-apple-system,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--ink:#f3f3f1;--soft:#a5a7ad;--line:#2b2c30;--bg:#111214;--blue:#6aacff;--band:#0059c9}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 28px}
+.top{display:flex;align-items:center;gap:30px;height:84px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:20px;margin-right:auto}
+.mark svg{width:27px;height:34px}
+.mark .a{fill:var(--ink)}
+.top nav{display:flex;gap:28px}
+.top nav a,.foot a{text-decoration:none}
+.top nav a:hover,.foot a:hover{text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;padding:13px 24px;border-radius:99px;white-space:nowrap}
+.btn:hover{background:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1{font-size:clamp(46px,8.6vw,124px);line-height:.96;letter-spacing:-.045em;font-weight:600;margin:64px 0 34px;max-width:10.5em;text-wrap:balance}
+.lead{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:76px}
+.lead p{margin:0;max-width:31em;font-size:21px;line-height:1.45;color:var(--soft)}
+.screens{display:flex;gap:20px;justify-content:center;background:var(--band);height:620px;overflow:hidden;padding-top:56px}
+.screens img{width:272px;height:590px;object-fit:cover;object-position:top;border-radius:30px;flex:none}
+.screens img:nth-child(even){margin-top:64px}
+h2{font-size:clamp(34px,4.6vw,62px);line-height:1.03;letter-spacing:-.035em;font-weight:600;margin:0;max-width:13em;text-wrap:balance}
+section.w{padding-top:120px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:58px}
+.steps h3,.studio h3{font-size:23px;letter-spacing:-.015em;margin:0 0 10px;font-weight:600}
+.steps p,.studio p{margin:0;color:var(--soft)}
+.apps{margin-top:48px;border-top:1px solid var(--line)}
+.apps a{display:flex;align-items:center;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.apps img{width:76px;height:76px;border-radius:18px;flex:none}
+.apps b{font-size:27px;letter-spacing:-.02em;font-weight:600;width:8.2em;flex:none}
+.apps span{color:var(--soft);flex:1}
+.apps i{font-style:normal;font-weight:600;white-space:nowrap}
+.apps a:hover i{color:var(--blue)}
+.studio{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.studio .intro{margin-top:24px;font-size:20px}
+.studio dl{margin:0}
+.studio dt{font-size:23px;font-weight:600;letter-spacing:-.015em}
+.studio dd{margin:6px 0 30px;color:var(--soft)}
+.studio .btn{margin-top:30px}
+.end{margin-top:130px;background:var(--band);color:var(--bandink);padding:96px 0}
+.end .w{display:flex;align-items:end;justify-content:space-between;gap:40px}
+.end .btn{background:#fff;color:#101114}
+.foot.w{display:flex;flex-wrap:wrap;gap:12px 28px;padding-top:38px;padding-bottom:48px;font-size:16px}
+.foot span{margin-right:auto;color:var(--soft)}
+@media (max-width:820px){
+ body{font-size:17px}.w{padding:0 20px}.top{height:70px;gap:14px}.top nav{display:none}.btn{padding:11px 19px}
+ h1{margin:36px 0 24px}.lead{display:block;margin-bottom:44px}.lead p{font-size:19px}.lead .btn{margin-top:26px}
+ .screens{height:440px;padding-top:36px;gap:14px}.screens img{width:186px;height:404px;border-radius:22px}.screens img:nth-child(even){margin-top:44px}
+ section.w{padding-top:84px}.steps,.studio{grid-template-columns:1fr;gap:34px}.steps{margin-top:36px}
+ .apps a{display:grid;grid-template-columns:64px 1fr;gap:2px 16px}.apps img{width:64px;height:64px;grid-row:1/4;align-self:start}.apps b{width:auto;font-size:22px}
+ .end{margin-top:84px;padding:64px 0}.end .w{display:block}.end .btn{margin-top:28px}.foot span{width:100%}
+}
