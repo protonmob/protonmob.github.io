@@ -111,3 +111,11 @@ h3,dl,dd{margin:0}
 .about-copy>.about-turn{margin-top:34px;padding-top:28px;border-top:1px solid var(--ink);font-size:clamp(23px,2.1vw,30px);line-height:1.25;letter-spacing:-.03em;font-weight:700}
 .app img{border-radius:22.5%}
 @media(max-width:760px){.about{grid-template-columns:1fr;gap:30px}.about h2{position:static;font-size:clamp(52px,14.5vw,84px)}.about-copy{margin-left:0}.about-copy>p+p{font-size:17px}}
+
+.deal{background:var(--ink);color:var(--paper)}
+.deal h2{font-size:clamp(68px,7.6vw,124px)}
+.deal dl{margin:64px 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:6vw}
+.deal dl>div{border-top:1px solid #f3f0e84d;padding:26px 0 46px}
+.deal dt{font-size:clamp(24px,2.3vw,34px);line-height:1.15;letter-spacing:-.035em;font-weight:700}
+.deal dd{margin:14px 0 0;max-width:30em;font-size:17px;line-height:1.5;color:#d3d0c8}
+@media(max-width:760px){.deal dl{grid-template-columns:1fr;margin-top:38px}.deal dl>div{padding:20px 0 28px}.deal h2{font-size:clamp(56px,16vw,90px)}}
