@@ -1,73 +1,49 @@
+'use strict';
 (() => {
-  const videos = [...document.querySelectorAll('video')];
-  const motionButton = document.querySelector('.motion-toggle');
-  const motionLabel = document.querySelector('.motion-label');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const inView = new Set();
-  let paused = false;
+  const art = document.querySelector('[data-partnership-art]');
+  const hero = document.querySelector('.hero');
+  if (!art || !hero) return;
+  const white = art.querySelector('.ribbon-white');
+  const blue = art.querySelector('.ribbon-blue');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let scheduled = false;
+  let observing = false;
+  let frame = 0;
 
-  const updateVideos = () => {
-    const shouldPause = paused || reducedMotion.matches || document.hidden;
-    videos.forEach(video => {
-      if (shouldPause || !inView.has(video)) {
-        video.pause();
-      } else if (video.paused) {
-        const attempt = video.play();
-        if (attempt) attempt.catch(() => { /* The poster remains visible if playback is unavailable. */ });
-      }
-    });
-    motionButton.setAttribute('aria-pressed', String(paused || reducedMotion.matches));
-    motionLabel.textContent = reducedMotion.matches ? 'Motion reduced' : paused ? 'Play motion' : 'Pause motion';
-    motionButton.disabled = reducedMotion.matches;
-  };
-
-  if ('IntersectionObserver' in window) {
-    motionButton.hidden = false;
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting && entry.intersectionRatio >= .15) inView.add(entry.target);
-        else inView.delete(entry.target);
-      });
-      updateVideos();
-    }, { threshold: [0, .15] });
-    videos.forEach(video => {
-      video.muted = true;
-      observer.observe(video);
-    });
-    motionButton.addEventListener('click', () => {
-      paused = !paused;
-      updateVideos();
-    });
-    reducedMotion.addEventListener('change', updateVideos);
-    document.addEventListener('visibilitychange', updateVideos);
-    updateVideos();
+  function draw() {
+    scheduled = false;
+    if (reduced.matches) {
+      white.removeAttribute('transform');
+      blue.removeAttribute('transform');
+      return;
+    }
+    const rect = hero.getBoundingClientRect();
+    const distance = Math.min(360, rect.height * .45);
+    const progress = Math.min(1, Math.max(0, -rect.top / distance));
+    const gap = 1 - progress;
+    white.setAttribute('transform', `translate(${-42 * gap} ${-73 * gap})`);
+    blue.setAttribute('transform', `translate(${42 * gap} ${73 * gap})`);
   }
-
-  const board = document.querySelector('.carousel-board');
-  const spreadButton = document.querySelector('.spread-button');
-  const spreadLabel = document.querySelector('.spread-label');
-  const pages = document.querySelector('.post-pages');
-  const hint = document.querySelector('.post-hint');
-  let expanded = false;
-
-  const updateBoard = () => {
-    board.classList.toggle('is-stacked', !expanded);
-    spreadButton.setAttribute('aria-expanded', String(expanded));
-    spreadLabel.textContent = expanded ? 'Stack the post' : 'Spread the post';
-    hint.textContent = expanded ? 'Scroll through the post →' : 'One app. A whole story.';
-    pages.setAttribute('aria-label', expanded ? 'TriNav’s posted carousel, all five slides. Scroll horizontally to see every slide.' : 'TriNav’s posted carousel, stacked. Use Spread the post to view all five slides.');
-    // Only the exposed first slide is available to assistive technology while stacked.
-    pages.querySelectorAll('.post-page').forEach((page, index) => {
-      if (!expanded && index > 0) page.setAttribute('aria-hidden', 'true');
-      else page.removeAttribute('aria-hidden');
-    });
-  };
-
-  spreadButton.hidden = false;
-  spreadButton.addEventListener('click', () => {
-    expanded = !expanded;
-    pages.scrollLeft = 0;
-    updateBoard();
-  });
-  updateBoard();
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    frame = requestAnimationFrame(draw);
+  }
+  function preference() {
+    if (reduced.matches) {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      observing = false;
+      cancelAnimationFrame(frame);
+      scheduled = false;
+      draw();
+    } else if (!observing) {
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule);
+      observing = true;
+      draw();
+    }
+  }
+  reduced.addEventListener('change', preference);
+  preference();
 })();

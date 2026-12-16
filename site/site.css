@@ -2,11 +2,11 @@
 @font-face{font-family:Big Shoulders;src:url('/publishing/fonts/BigShoulders-Bold.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap}
 @font-face{font-family:Instrument Sans;src:url('/publishing/fonts/InstrumentSans-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:Instrument Sans;src:url('/publishing/fonts/InstrumentSans-Bold.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap}
-:root{color-scheme:light;--blue:#0062e3;--paper:#f3f0e8;--ink:#11120f;--yellow:#e5fa83;--line:#cbc8c0;--muted:#54554e;--field-border:#777970;--error:#a51f24;--gutter:clamp(22px,4vw,72px)}
+:root{color-scheme:light;--blue:#0062e3;--paper:#f3f0e8;--ink:#11120f;--line:#cbc8c0;--muted:#54554e;--field-border:#777970;--error:#a51f24;--gutter:clamp(22px,4vw,72px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Instrument Sans,Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
-::selection{background:var(--yellow);color:var(--ink)}
+::selection{background:var(--ink);color:#fff}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:5px}
 button,input,select,textarea{font:inherit;color:inherit}
 button,select{cursor:pointer}
@@ -29,7 +29,7 @@ p{overflow-wrap:break-word}
 .header nav a:hover{text-decoration:underline}
 .header-cta{font-size:14px;font-weight:700;display:flex;gap:24px;align-items:center;text-decoration:none;border-bottom:1px solid;padding:9px 0;min-height:44px;white-space:nowrap}
 .header-cta span{font-size:21px;line-height:1}
-.button{display:inline-flex;align-items:center;justify-content:space-between;gap:45px;min-height:58px;padding:16px 22px;background:var(--ink);color:var(--paper);font-weight:700;border:1px solid transparent;border-radius:0;transition:background .15s}
+.button{display:inline-flex;align-items:center;justify-content:space-between;gap:45px;min-height:58px;padding:16px 22px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;border:1px solid transparent;border-radius:0;transition:background .15s}
 .button:hover{background:#000}
 .button:focus-visible{outline-color:var(--ink)}
 .button:disabled{cursor:default;background:#54554e}
@@ -38,21 +38,18 @@ p{overflow-wrap:break-word}
 .footer nav a{padding:12px 0}
 .footer p{color:#c7c6bf;white-space:nowrap}
 
-/* The work beside the invitation is from our own apps, as on Publishing. */
-.apply-hero{display:grid;grid-template-columns:1.15fr 1fr;gap:8vw;padding:58px var(--gutter) 54px;align-items:end}
+/* The same two ribbons carry the publishing invitation into Apply. */
+.partnership-art{margin:0;min-width:0}
+.mark-field{position:relative;isolation:isolate}
+.mark-field::before{content:"";position:absolute;inset:0;background:var(--ink);clip-path:polygon(0 0,100% 0,100% 100%,0 78%);z-index:-1}
+.ribbon-mark{display:block;width:100%;height:auto;overflow:visible}
+.partnership-art figcaption{display:flex;justify-content:space-between;gap:24px;font-size:14px;line-height:1.4;padding-top:20px;color:#fff}
+.partnership-art figcaption span:last-child{text-align:right}
+.apply-hero{display:grid;grid-template-columns:1.15fr 1fr;gap:8vw;padding:58px var(--gutter) 54px;align-items:center}
 .apply-intro h1{font-size:clamp(88px,9.3vw,148px)}
 .apply-intro>p{font-size:18px;max-width:390px;margin-top:30px;color:#fff}
-.apply-proof{min-width:0}
-.proof-art{display:grid;grid-template-columns:1fr 1fr;min-width:0}
-.proof-art>div{display:flex;align-items:center;justify-content:center;min-width:0;height:clamp(300px,29vw,460px);padding:24px 16px;overflow:hidden}
-.proof-trinav{background:#dce9e1}
-.proof-kalimba{background:#c6dcf0}
-.proof-art img{width:auto;height:100%;max-width:100%;object-fit:contain}
-.proof-trinav img{transform:rotate(-5deg);max-width:88%;height:94%}
-.proof-kalimba img{max-width:90%;height:92%}
-.apply-proof figcaption{display:flex;justify-content:space-between;gap:24px;margin-top:18px;font-size:13px;color:#fff}
-.apply-proof figcaption p{max-width:190px}
-.apply-proof figcaption p+p{text-align:right}
+.apply-mark{width:100%;max-width:520px;justify-self:end}
+.apply-mark .ribbon-mark{max-height:470px}
 .apply-main{display:grid;grid-template-columns:1fr 1.15fr;gap:10vw;padding:90px var(--gutter) 110px;align-items:start}
 .apply-guidance h2{font-size:clamp(64px,6.3vw,100px)}
 .apply-guidance>p{font-size:17px;max-width:330px;margin-top:26px}
@@ -93,7 +90,6 @@ p{overflow-wrap:break-word}
  .header{gap:30px}.header nav{gap:20px}
  .footer{gap:30px}
  .apply-hero{gap:5vw}.apply-intro h1{font-size:10vw}.apply-intro>p{font-size:17px}
- .apply-proof figcaption{display:block}.apply-proof figcaption p{max-width:none}.apply-proof figcaption p+p{text-align:left;margin-top:4px}
  .apply-main{gap:7vw}
 }
 @media(max-width:760px){
@@ -104,8 +100,7 @@ p{overflow-wrap:break-word}
  .apply-hero{grid-template-columns:1fr;gap:36px;padding-top:36px;padding-bottom:30px}
  .apply-intro h1{font-size:clamp(76px,13.5vw,102px)}
  .apply-intro>p{font-size:17px;max-width:440px;margin-top:24px}
- .apply-proof{width:100%;max-width:520px}.proof-art>div{height:310px}
- .apply-proof figcaption{display:flex;font-size:12px;gap:18px}.apply-proof figcaption p{max-width:190px}.apply-proof figcaption p+p{text-align:right;margin-top:0}
+ .apply-mark{max-width:340px;justify-self:center}.apply-mark .ribbon-mark{max-height:340px}
  .apply-main{grid-template-columns:1fr;gap:40px;padding-top:58px;padding-bottom:70px}
  .apply-guidance h2{font-size:70px}.apply-guidance>p{max-width:460px;font-size:16px;margin-top:22px}.apply-guidance .apply-contact{margin-top:22px}
  .application-form>.button{width:100%;justify-content:center}
@@ -114,8 +109,7 @@ p{overflow-wrap:break-word}
  .footer{gap:25px;flex-wrap:wrap;padding-top:25px}.footer .brand{flex:1}.footer nav{order:3;width:100%;margin-left:0;justify-content:space-between;font-size:12px}.footer p{font-size:11px}
 }
 @media(max-width:480px){
- .apply-intro h1{font-size:21vw}.proof-art>div{height:270px;padding:18px 12px}
- .apply-proof figcaption p{max-width:160px}
+ .apply-intro h1{font-size:21vw}
  .apply-guidance h2{font-size:64px}
  .footer{gap:20px}.footer nav{gap:15px}
 }
