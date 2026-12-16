@@ -1,7 +1,7 @@
 'use strict';
 
 // Set this to the application's JSON POST endpoint when it is available.
-const APPLY_ENDPOINT = "";
+const APPLY_ENDPOINT = "https://europe-west3-protonmob-studio.cloudfunctions.net/publishingApply";
 
 (() => {
   const form = document.getElementById('application-form');
