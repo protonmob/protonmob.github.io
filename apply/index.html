@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0062e3">
 <title>Submit your app — ProtonMob</title>
 <meta name="description" content="Introduce your app to ProtonMob. Tell us what it does and where it stands today.">
 <link rel="canonical" href="https://protonmob.com/apply/">
@@ -13,19 +14,43 @@
 <meta property="og:url" content="https://protonmob.com/apply/">
 <meta property="og:site_name" content="ProtonMob">
 <link rel="icon" href="/site/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/site/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/publishing/fonts/BigShoulders-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/publishing/fonts/InstrumentSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/site/site.css">
 <script src="/site/apply.js" defer></script>
 </head>
 <body><a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header wrap">
-  <a class="brand" href="/" aria-label="ProtonMob home"><svg viewBox="268 157 487 710" aria-hidden="true" width="23" height="34"><path fill="currentColor" d="M268 297 512 157 755 297V444L512 304 268 444ZM268 444 512 585V719L268 579Z"/><path fill="#0072ff" d="M512 304 755 444V579L512 438ZM268 579 512 719 755 579V727L512 867 268 727Z"/></svg><span>ProtonMob</span></a>
-  <nav aria-label="Main navigation"><a href="/publishing/">Publishing</a><a href="/publishing/#apps">Apps</a><a href="/publishing/#studio">Studio</a></nav>
-  <a class="header-apply text-link" href="/apply/">Submit your app</a>
-</header>
-<main id="main" class="apply-main wrap">
-  <div class="apply-intro"><h1>Tell us about your app.</h1><p>Send us a link and a short introduction. Tell us what your app does and where it stands today.</p><p class="apply-contact">Prefer email?<br><a href="mailto:info@protonmob.com">info@protonmob.com</a></p></div>
-  <form id="application-form" class="application-form" method="post" novalidate>
+<div class="opening">
+<header class="header">
+      <a class="brand" href="/" aria-label="ProtonMob home">
+        <svg viewBox="268 157 487 710" width="24" height="35" aria-hidden="true"><path fill="currentColor" d="M268 297 512 157 755 297V444L512 304 268 444ZM268 444 512 585V719L268 579Z"/><path fill="currentColor" opacity=".6" d="M512 304 755 444V579L512 438ZM268 579 512 719 755 579V727L512 867 268 727Z"/></svg>
+        <span>ProtonMob</span>
+      </a>
+      <nav aria-label="Main navigation"><a href="/publishing/#work">The work</a><a href="/publishing/#partnership">The partnership</a><a href="/publishing/#studio">Studio</a></nav>
+      <a class="header-cta" href="/apply/">Submit your app <span aria-hidden="true">↗</span></a>
+    </header>
+</div>
+<main id="main">
+  <section class="apply-hero opening" aria-labelledby="apply-title">
+    <div class="apply-intro">
+      <h1 id="apply-title">You built it.<br>We’d like<br>to see it.</h1>
+      <p>You’ve put a lot into your app. Send us what you’ve built, and we’ll see whether working together makes sense.</p>
+    </div>
+    <figure class="apply-proof">
+      <div class="proof-art">
+        <div class="proof-trinav"><img src="/site/trinav-2.jpg" alt="TriNav’s store artwork showing the app’s route comparison" width="598" height="1300"></div>
+        <div class="proof-kalimba"><img src="/site/kalimba-phone.png" alt="Kalimba Lessons, with song notation and a playable kalimba on iPhone" width="719" height="1468"></div>
+      </div>
+      <figcaption><p>TriNav &amp; Kalimba Lessons. Our own apps.</p><p>We know what goes into yours.</p></figcaption>
+    </figure>
+  </section>
+  <section class="apply-main" aria-labelledby="form-title">
+    <div class="apply-guidance">
+      <h2 id="form-title">Start with<br>the app.</h2>
+      <p>A link and a short introduction are enough. Tell us what it does, who it’s for and where it stands today.</p>
+      <p class="apply-contact">Prefer email?<br><a href="mailto:info@protonmob.com">info@protonmob.com</a></p>
+    </div>
+  <form id="application-form" class="application-form" aria-labelledby="form-title" method="post" novalidate>
     <p class="form-intro">All fields are required.</p>
     <p id="endpoint-notice" class="endpoint-notice" hidden></p>
     <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="120" aria-describedby="name-error"><p class="field-error" id="name-error" hidden></p></div>
@@ -39,10 +64,8 @@
     <div id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" hidden></div>
     <noscript><p class="form-status">The application form needs JavaScript. Email your introduction to <a href="mailto:info@protonmob.com">info@protonmob.com</a>.</p></noscript>
   </form>
+  </section>
 </main>
-<footer class="site-footer wrap">
-  <div class="footer-top"><a class="footer-name" href="/">ProtonMob</a><nav aria-label="Footer navigation"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="mailto:info@protonmob.com">Contact</a></nav></div>
-  <div class="footer-bottom"><p>© 2026 ProtonMob <span>Istanbul</span></p></div>
-</footer>
+<footer class="footer"><a class="brand" href="/" aria-label="ProtonMob home"><img src="/site/favicon.svg" width="30" height="30" alt=""><span>ProtonMob</span></a><nav aria-label="Footer navigation"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="mailto:info@protonmob.com">Contact</a></nav><p>© 2026 ProtonMob</p></footer>
 </body>
 </html>
